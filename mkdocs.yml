@@ -4,28 +4,35 @@ site_description: Dokumentacja projektu robota opartego o ESP 32
 theme:
   name: material
   language: pl
+  favicon: assets/logo.svg
+  icon:
+    logo: fontawesome/solid/microchip
+  font:
+    text: Inter
+    code: JetBrains Mono
   palette:
     - scheme: default
-      primary: indigo
-      accent: indigo
+      primary: teal
+      accent: teal
       toggle:
         icon: material/brightness-7
         name: Przełącz na ciemny motyw
     - scheme: slate
-      primary: indigo
-      accent: indigo
+      primary: teal
+      accent: teal
       toggle:
         icon: material/brightness-4
         name: Przełącz na jasny motyw
-  fetures:
+  features:
     - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.footer
+    - navigation.instant
     - navigation.top
     - search.highlight
     - search.suggest
     - content.code.annotate
     - content.code.copy
-    - content.code.expand
-    - content.code.tabbed
     - content.tabs.link
 
 markdown_extensions:
@@ -51,3 +58,11 @@ nav:
   - Robot (Odbiornik): robot.md
   - Kontroler (Nadajnik): controller.md
   - Skorupa (CAD / STL): shell.md
+
+copyright: Koło Naukowe Informatyki Współczesnej 
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Kolo-naukowe-Informatyki-Wspolczesnej
+      name: GitHub Koła Naukowego

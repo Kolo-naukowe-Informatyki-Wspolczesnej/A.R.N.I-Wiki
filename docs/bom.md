@@ -58,4 +58,3 @@ Poniższe zestawienie przedstawia komplet komponentów wykorzystanych w prototyp
 * **Zasilanie robota (~12 V z dwóch koszyków):** Ze względu na trudną dostępność pojedynczego koszyka `8xAA`, połączono szeregowo koszyk **`6xAA`** oraz **`2xAA`**. Bezpośrednio w szereg między oba koszyki wlutowano **włącznik kołyskowy**, co pozwala wygodnie odcinać całe zasilanie jednym przełącznikiem na obudowie.
 * **Zasilanie kontrolera (9 V → Mini360):** Klips zasilający baterii 9 V został przylutowany bezpośrednio do wejścia przetwornicy **Mini360**, a na przewodzie dodatnim pomiędzy klipsem a przetwornicą wlutowano **włącznik kołyskowy**.
 * **Szyny WAGO:** Zastosowanie złączek WAGO zamiast skręcania czy lutowania wszystkich mas i linii `5 V` „na sztywno” znacznie ułatwia serwisowanie i wymianę pojedynczego modułu w razie awarii.
-```

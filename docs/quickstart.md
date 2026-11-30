@@ -89,4 +89,3 @@ Przed podaniem zasilania bateryjnego wykonaj szybką kontrolę:
 2. **Test napędu:** Delikatnie wychyl joystick w przód/tył (jazda) oraz na boki bez gazu (obrót w miejscu). Jeśli kierunki są odwrócone, skoryguj flagi `REVERSE_ACCELERATE` / `REVERSE_TURN` w `config.h` robota.
 3. **Test mechanizmu:** Wciśnij przycisk joysticka (`SW`) — robot powinien się zatrzymać, otworzyć serwo (`90°`) i odtwarzać dźwięk przez `5 s`, po czym zamknąć serwo i odblokować jazdę.
 4. **Test Failsafe:** Podczas powolnej jazdy odłącz zasilanie kontrolera — w ciągu maksymalnie `0,5 s` koła robota muszą się całkowicie zatrzymać.
-```

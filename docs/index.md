@@ -1,3 +1,11 @@
+---
+hide:
+  - navigation
+  - toc
+---
+
+![Logo Koła Naukowego Informatyki Współczesnej](assets/logo.svg){ width="155" align="right" }
+
 # ESP 32 Robot
 
 **Zdalnie sterowany robot mobilny 2WD oparty na platformie ESP32 i protokole ESP-NOW**, wyposażony w bezprzewodowy kontroler analogowy, układ wykonawczy na serwomechanizmie oraz system odtwarzania dźwięku MP3 z karty SD. (Na ten moment gra makarene)
