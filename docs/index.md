@@ -1,9 +1,3 @@
----
-hide:
-  - navigation
-  - toc
----
-
 # ESP 32 Robot
 
 **Zdalnie sterowany robot mobilny 2WD oparty na platformie ESP32 i protokole ESP-NOW**, wyposażony w bezprzewodowy kontroler analogowy, układ wykonawczy na serwomechanizmie oraz system odtwarzania dźwięku MP3 z karty SD. (Na ten moment gra makarene)
