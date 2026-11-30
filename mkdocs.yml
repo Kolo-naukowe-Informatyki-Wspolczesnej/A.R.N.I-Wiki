@@ -1,0 +1,46 @@
+site_name: ESP Robot
+site_description: Dokumentacja projektu robota opartego o ESP 32
+
+theme:
+  name: material
+  language: pl
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Przełącz na ciemny motyw
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Przełącz na jasny motyw
+  fetures:
+    - navigation.tabs
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - content.code.annotate
+    - content.code.copy
+    - content.code.expand
+    - content.code.tabbed
+    - content.tabs.link
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - attr_list
+  - md_in_html
+  - pymdownx.superfences:
+        custom_fences:
+          - name: mermaid
+            class: mermaid
+            format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav: 
+  - Start: index.md
+  - Robot (Odbiornik): robot.md
+  - Kontroler (Nadajnik): controller.md
+  - Skorupa (CAD / STL): shell.md
