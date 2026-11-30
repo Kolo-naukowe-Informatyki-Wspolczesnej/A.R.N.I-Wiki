@@ -41,6 +41,9 @@ markdown_extensions:
 
 nav: 
   - Start: index.md
+  - Jak to działa: how-it-works.md
+  - Uruchomienie: quickstart.md
+  - Lista części (BOM): bom.md
   - Robot (Odbiornik): robot.md
   - Kontroler (Nadajnik): controller.md
   - Skorupa (CAD / STL): shell.md

@@ -218,20 +218,6 @@ flowchart TD
 | `audio_player.*` | Inicjalizacja karty SD (SPI) oraz asynchroniczne dekodowanie MP3 po I2S |
 
 
-## Protokół ESP-NOW
-
-Robot oczekuje ramek binarnych zgodnych ze strukturą `ControlerData` (musi być identyczna po stronie nadajnika i odbiornika):
-
-```cpp
-struct ControlerData {
-    int16_t steer;     // Skręt: od -100 do 100 [%]
-    int16_t throttle;  // Gaz:   od -100 do 100 [%]
-    bool button;       // Wyzwalacz mechanizmu (true = wciśnięty)
-};
-```
-!!! warning "Uwaga przy wymianie ESP32"
-    Kontroler wysyła dane na konkretny adres MAC odbiornika (Config::RECEIVER_MAC w kodzie nadajnika). Po wymianie płytki ESP32 w robocie należy odczytać jej adres MAC (np. przez WiFi.macAddress()) i zaktualizować konfigurację kontrolera.
-
 ## Rozwiązywanie problemów (Troubleshooting)
 
 * **ESP32 resetuje się przy próbie ruszenia lub włączenia dźwięku:**  

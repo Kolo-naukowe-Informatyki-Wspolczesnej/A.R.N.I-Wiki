@@ -10,7 +10,7 @@ hide:
 
 Projekt realizowany przez **Koło Naukowe Informatyki Współczesnej Collegium Witelona**.
 
-[Dokumentacja techniczna](robot.md){ .md-button .md-button--primary }
+[Jak to działa](how-it-works.md){ .md-button .md-button--primary }
 [GitHub Koła Naukowego](https://github.com/Kolo-naukowe-Informatyki-Wspolczesnej){ .md-button }
 
 <!-- ![Widok ogólny robota](assets/robot-hero.jpg) -->
