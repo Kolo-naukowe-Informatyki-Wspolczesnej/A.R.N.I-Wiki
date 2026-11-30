@@ -39,6 +39,10 @@ markdown_extensions:
             class: mermaid
             format: !!python/name:pymdownx.superfences.fence_code_format
 
+plugins:
+  - search
+  - glightbox
+
 nav: 
   - Start: index.md
   - Jak to działa: how-it-works.md
