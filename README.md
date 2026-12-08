@@ -1,8 +1,8 @@
-# ESP32 Robot — Dokumentacja projektu
+# A.R.N.I — Dokumentacja projektu
 
-Centralna dokumentacja oraz wizytówka projektu mobilnego robota 2WD (ESP32 + ESP-NOW), realizowanego przez **Koło Naukowe Informatyki Współczesnej Collegium Witelona**.
+Centralna dokumentacja oraz wizytówka projektu mobilnego robota 2WD **A.R.N.I** (ESP32 + ESP-NOW), realizowanego przez **Koło Naukowe Informatyki Współczesnej Collegium Witelona**.
 
-**[Otwórz dokumentację online (GitHub Pages)](https://kolo-naukowe-informatyki-wspolczesnej.github.io/esp32_robot_hub/)**
+**[Otwórz dokumentację online (GitHub Pages)](https://kolo-naukowe-informatyki-wspolczesnej.github.io/A.R.N.I-Wiki/)**
 
 ---
 
@@ -16,9 +16,9 @@ Centralna dokumentacja oraz wizytówka projektu mobilnego robota 2WD (ESP32 + ES
 │   ├── how-it-works.md          # Opis działania, sterowanie i diagram sekwencji
 │   ├── quickstart.md            # Instrukcja uruchomienia od zera
 │   ├── bom.md                   # Lista części i materiałów
-│   ├── robot.md                 # Dokumentacja robota (odbiornika)
+│   ├── robot.md                 # Dokumentacja robota A.R.N.I (odbiornika)
 │   ├── controller.md            # Dokumentacja kontrolera (nadajnika)
-│   └── shell.md                 # Dokumentacja obudowy i druku 3D
+│   └── shell.md                 # Dokumentacja obudowy i druku 3D (Alpha)
 ├── mkdocs.yml                   # Konfiguracja MkDocs Material, motywu i nawigacji
 └── requirements.txt             # Zależności Pythona (mkdocs-material, mkdocs-glightbox)
 ```
@@ -42,8 +42,8 @@ Przed wysłaniem większych zmian warto sprawdzić wygląd strony lokalnie z wł
 
 1. Sklonuj repozytorium i wejdź do folderu:
    ```bash
-   git clone https://github.com/Kolo-naukowe-Informatyki-Wspolczesnej/esp32_robot_hub
-   cd esp32_robot_hub
+   git clone [https://github.com/Kolo-naukowe-Informatyki-Wspolczesnej/A.R.N.I-Wiki.git](https://github.com/Kolo-naukowe-Informatyki-Wspolczesnej/A.R.N.I-Wiki.git)
+   cd A.R.N.I-Wiki
    ```
 
 2. Utwórz i aktywuj wirtualne środowisko Pythona:
