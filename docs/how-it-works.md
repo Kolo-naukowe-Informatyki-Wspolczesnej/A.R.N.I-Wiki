@@ -1,6 +1,6 @@
 # Jak to działa
 
-System składa się z dwóch niezależnych urządzeń opartych na układach ESP32 — **kontrolera (nadajnika)** oraz **robota (odbiornika)** — które komunikują się bezpośrednio między sobą za pomocą protokołu **ESP-NOW** (bez udziału zewnętrznego routera Wi-Fi).
+System robota **A.R.N.I** składa się z dwóch niezależnych urządzeń opartych na układach ESP32 — **kontrolera (nadajnika)** oraz **robota (odbiornika)** — które komunikują się bezpośrednio między sobą za pomocą protokołu **ESP-NOW** (bez udziału zewnętrznego routera Wi-Fi).
 
 ---
 
@@ -8,12 +8,12 @@ System składa się z dwóch niezależnych urządzeń opartych na układach ESP3
 
 Robot został zaprogramowany tak, aby sterowanie jednym joystickiem było maksymalnie intuicyjne:
 
-| Akcja operatora | Reakcja robota |
-| :--- | :--- |
-| **Drążek w przód / w tył** | Płynna jazda do przodu lub do tyłu z regulacją prędkości (PWM) |
-| **Drążek na boki podczas jazdy** | Łagodne skręcanie (sterowanie różnicowe z czułością `0.8`) |
-| **Drążek na boki w miejscu** *(gaz < 10%)* | **Obrót w miejscu (czołgowy)** — koła kręcą się w przeciwnych kierunkach |
-| **Wciśnięcie drążka (przycisk `SW`)** | Zatrzymanie napędu, otwarcie serwa (`90°`) i odtworzenie MP3 na **5 s** |
+| Akcja operatora                            | Reakcja robota                                                             |
+| ------------------------------------------ | -------------------------------------------------------------------------- |
+| **Drążek w przód / w tył**                 | Płynna jazda do przodu lub do tyłu z regulacją prędkości (PWM)             |
+| **Drążek na boki podczas jazdy**           | Łagodne skręcanie (sterowanie różnicowe z czułością `0.8`)                 |
+| **Drążek na boki w miejscu** *(gaz < 10%)* | **Obrót w miejscu (czołgowy)** — koła kręcą się w przeciwnych kierunkach   | 
+| **Wciśnięcie drążka (przycisk `SW`)**      | Zatrzymanie napędu, otwarcie serwa (`0°`) i odtworzenie MP3 na **5 s**     |
 | **Wyłączenie kontrolera / utrata zasięgu** | **Failsafe:** po `500 ms` bez pakietu silniki automatycznie się zatrzymują |
 
 !!! info "Blokada napędu podczas sekwencji"
@@ -41,9 +41,9 @@ sequenceDiagram
     U->>K: Wciśnięcie przycisku (SW)
     K->>R: ESP-NOW: ControlerData {..., button=true}
     Note over R: Wykrycie zbocza narastającego + blokada jazdy
-    R->>R: robot.stop() + serwo 90° + audio.play("/song.mp3")
+   R->>R: robot.stop() + serwo 0° + audio.play("/song.mp3")
     Note over R: Sekwencja trwa 5 sekund (nieblokujące odtwarzanie MP3)
-    R->>R: Po 5 s: serwo 0° + audio.stop() + odblokowanie jazdy
+    R->>R: Po 5 s: serwo 90° + audio.stop() + odblokowanie jazdy
 
     opt Brak pakietu przez > 500 ms
         Note over R: Timeout Failsafe
@@ -66,7 +66,7 @@ struct ControlerData {
 ```
 
 !!! warning "Uwaga przy wymianie ESP32"
-    Kontroler wysyła dane na konkretny adres MAC odbiornika (Config::RECEIVER_MAC w kodzie nadajnika). Po wymianie płytki ESP32 w robocie należy odczytać jej adres MAC (np. przez WiFi.macAddress()) i zaktualizować konfigurację kontrolera.
+    Kontroler wysyła dane na konkretny adres MAC odbiornika (`Config::RECEIVER_MAC` w kodzie nadajnika). Po wymianie płytki ESP32 w robocie należy odczytać jej adres MAC (np. przez `WiFi.macAddress()`) i zaktualizować konfigurację kontrolera.
 
 
 Odbiornik w przerwaniu `Receiver::onDataRecv()` weryfikuje, czy długość odebranej ramki zgadza się z `sizeof(ControlerData)`, po czym kopiuje dane do pamięci i aktualizuje znacznik czasu `_lastRecvTime`.

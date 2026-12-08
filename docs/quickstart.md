@@ -1,6 +1,6 @@
 # Uruchomienie od zera (Quick Start)
 
-Kompletna instrukcja pobrania kodu, kompilacji, parowania bezprzewodowego ESP-NOW oraz uruchomienia gotowego zestawu (robot + kontroler).
+Kompletna instrukcja pobrania kodu, kompilacji, parowania bezprzewodowego ESP-NOW oraz uruchomienia gotowego zestawu robota **A.R.N.I** (robot + kontroler).
 
 ---
 
@@ -78,7 +78,7 @@ git clone https://github.com/Kolo-naukowe-Informatyki-Wspolczesnej/esp-32-robot-
 
 Przed podaniem zasilania bateryjnego wykonaj szybką kontrolę:
 
-- [ ] Przetwornica **MP1584EN** (robot) daje stabilne **4,9 V – 5,0 V** (zmierzone multimetrem).
+- [ ] Przetwornica **MP1584EN** (robot) daje stabilne **5,0 V – 5,1 V** (zmierzone multimetrem).
 - [ ] Przetwornica **Mini360** (kontroler) daje stabilne **5,0 V** (zmierzone multimetrem).
 - [ ] Zworka **`5V Enable` na płytce L298N jest zdjęta**.
 - [ ] Kable USB są odłączone, a przewody zasilające `VIN` / `5V` podpięte do szyn WAGO.
@@ -87,5 +87,5 @@ Przed podaniem zasilania bateryjnego wykonaj szybką kontrolę:
 
 1. **Test łączności:** Włącz robota i kontroler. Jeśli kontroler jest podpięty do Serial Monitora, status callbacku powinien zmienić się z `ERROR` na `OK`.
 2. **Test napędu:** Delikatnie wychyl joystick w przód/tył (jazda) oraz na boki bez gazu (obrót w miejscu). Jeśli kierunki są odwrócone, skoryguj flagi `REVERSE_ACCELERATE` / `REVERSE_TURN` w `config.h` robota.
-3. **Test mechanizmu:** Wciśnij przycisk joysticka (`SW`) — robot powinien się zatrzymać, otworzyć serwo (`90°`) i odtwarzać dźwięk przez `5 s`, po czym zamknąć serwo i odblokować jazdę.
+3. **Test mechanizmu:** Wciśnij przycisk joysticka (`SW`) — robot powinien się zatrzymać, otworzyć serwo (`0°`) i odtwarzać dźwięk przez `5 s`, po czym zamknąć serwo (`90°`) i odblokować jazdę.
 4. **Test Failsafe:** Podczas powolnej jazdy odłącz zasilanie kontrolera — w ciągu maksymalnie `0,5 s` koła robota muszą się całkowicie zatrzymać.

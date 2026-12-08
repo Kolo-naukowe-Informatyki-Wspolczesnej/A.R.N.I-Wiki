@@ -1,6 +1,6 @@
-# Robot (Odbiornik)
+# Robot A.R.N.I (Odbiornik)
 
-Moduł odbiorczy robota mobilnego 2WD oparty na mikrokontrolerze ESP32. Odpowiada za bezprzewodowy odbiór komend sterujących (ESP-NOW), obsługę silników napędowych przez mostek H, kontrolę zasilania z zabezpieczeniem Failsafe oraz sterowanie mechanizmem serwa i odtwarzaczem audio MP3.
+Moduł odbiorczy robota mobilnego 2WD **A.R.N.I** oparty na mikrokontrolerze ESP32. Odpowiada za bezprzewodowy odbiór komend sterujących (ESP-NOW), obsługę silników napędowych przez mostek H, kontrolę zasilania z zabezpieczeniem Failsafe oraz sterowanie mechanizmem serwa i odtwarzaczem audio MP3.
 
 ---
 
@@ -8,9 +8,9 @@ Moduł odbiorczy robota mobilnego 2WD oparty na mikrokontrolerze ESP32. Odpowiad
 
 * **Mikrokontroler:** ESP32 (np. NodeMCU-32 / uPesy ESP32 Wroom)
 * **Sterownik silników:** Mostek H L298N
-* **Napęd:** 2x silnik DC z przekładnią (typu TT) + koła
+* **Napęd:** 2x silnik DC z przekładnią (typu TT) + koła + **2x kondensator ceramiczny 100 nF** (wlutowane między styki silników do tłumienia zakłóceń)
 * **Zasilanie główne:** Koszyk na 8 baterii AA (~12 V) *(koszyk 4xAA jest niewystarczający)*
-* **Przetwornica step-down:** MP1584EN (wyregulowana na **4,9 V – 5,0 V**)
+* **Przetwornica step-down:** MP1584EN (wyregulowana na **5,0 V – 5,1 V**)
 * **Rozprowadzenie zasilania:** Złączki WAGO (szyny `+5V`, `+12V` oraz `GND`)
 * **Mechanizm wykonawczy:** Serwomechanizm SG90
 * **Moduł pamięci:** Czytnik kart microSD (SPI) + karta sformatowana w **FAT32** z plikiem `/song.mp3`
@@ -23,7 +23,7 @@ Moduł odbiorczy robota mobilnego 2WD oparty na mikrokontrolerze ESP32. Odpowiad
 W projekcie zasilanie silników (12 V) jest odseparowane od zasilania elektroniki (5 V), aby uniknąć spadków napięcia i restartów ESP32 podczas ruszania oraz odtwarzania dźwięku.
 
 !!! warning "Ważne przed pierwszym uruchomieniem"
-    1. **Przetwornica MP1584EN** musi zostać wyregulowana multimetrem na **4,9 V – 5,0 V** przed podłączeniem jakichkolwiek modułów.
+    1. **Przetwornica MP1584EN** musi zostać wyregulowana multimetrem na **5,0 V – 5,1 V** przed podłączeniem jakichkolwiek modułów.
     2. **Zworka `5V Enable` na płytce L298N** musi być **zdjęta** — logika L298N zasilana jest z zewnętrznej przetwornicy, a nie z wbudowanego stabilizatora.
     3. **Wgrywanie kodu przez USB:** Na czas programowania lub korzystania z Serial Monitora należy wypiąć przewód z pinu `VIN` (`5V`) w ESP32. Przewód `GND` musi pozostać podłączony.
 
@@ -57,12 +57,12 @@ W projekcie zasilanie silników (12 V) jest odseparowane od zasilania elektronik
 
 | Pin L298N | Pin ESP32 | Opis |
 | :--- | :--- | :--- |
-| `ENA` | `GPIO 25` | Regulacja prędkości (PWM) — kanał A (lewy) |
-| `IN1` | `GPIO 26` | Kierunek obrotów — kanał A |
-| `IN2` | `GPIO 27` | Kierunek obrotów — kanał A |
-| `ENB` | `GPIO 13` | Regulacja prędkości (PWM) — kanał B (prawy) |
-| `IN3` | `GPIO 14` | Kierunek obrotów — kanał B |
-| `IN4` | `GPIO 12` | Kierunek obrotów — kanał B |
+| `ENA` | `GPIO 32` | Regulacja prędkości (PWM, kanał 4) — kanał A (lewy) |
+| `IN1` | `GPIO 33` | Kierunek obrotów — kanał A |
+| `IN2` | `GPIO 25` | Kierunek obrotów — kanał A |
+| `IN3` | `GPIO 26` | Kierunek obrotów — kanał B |
+| `IN4` | `GPIO 27` | Kierunek obrotów — kanał B |
+| `ENB` | `GPIO 13` | Regulacja prędkości (PWM, kanał 5) — kanał B (prawy) |
 | `GND` | WAGO `GND` | Wspólna masa dla sygnałów sterujących |
 
 **Podłączenie silników do wyjść L298N** *(zachowanie polaryzacji gwarantuje zgodny kierunek jazdy)*:
@@ -76,7 +76,7 @@ W projekcie zasilanie silników (12 V) jest odseparowane od zasilania elektronik
 
 | Przewód serwa | Miejsce podłączenia | Opis |
 | :--- | :--- | :--- |
-| **Żółty** (sygnał) | ESP32 `GPIO 32` | Sygnał PWM (przypisany osobny Timer 2) |
+| **Żółty** (sygnał) | ESP32 `GPIO 15` | Sygnał PWM (przypisany osobny Timer 0) |
 | **Czerwony** (środkowy) | WAGO `+5V` | Zasilanie z przetwornicy MP1584EN |
 | **Brązowy** | WAGO `GND` | Wspólna masa |
 
@@ -103,14 +103,12 @@ Karta pamięci musi być sformatowana w systemie **FAT32**, a plik dźwiękowy u
 | :--- | :--- | :--- |
 | `Vin` | WAGO `+5V` | Zasilanie wzmacniacza |
 | `GND` | WAGO `GND` | Wspólna masa |
-| `BCLK` | ESP32 `GPIO 21` | Zegar bitowy I2S |
-| `LRC` | ESP32 `GPIO 22` | Wybór kanału (LRCLK) |
-| `DIN` | ESP32 `GPIO 17` | Dane audio (często opisany jako `TX2`) |
+| `BCLK` | ESP32 `GPIO 17` | Zegar bitowy I2S (często opisany jako `TX2`) |
+| `LRC` | ESP32 `GPIO 16` | Wybór kanału LRCLK (często opisany jako `RX2`) |
+| `DIN` | ESP32 `GPIO 4` | Dane audio |
 | `GAIN` | *Nie podłączać* | Domyślne wzmocnienie 9 dB |
 | `SD` | *Nie podłączać* | Domyślnie aktywny (miksowanie L+R) |
 | `+` / `-` | Głośnik | Złącze śrubowe (czerwony do `+`, czarny do `-`) |
-
----
 
 ## Schemat podłączenia
 
@@ -127,11 +125,11 @@ Projekt kompilowany jest w środowisku **PlatformIO** (framework Arduino dla pla
 * `earlephilhower/ESP8266Audio@^2.4.3` — dekodowanie plików MP3 z karty SD przez magistralę I2S
 
 ### Kluczowe parametry (`config.h`)
-* **Częstotliwość PWM silników:** `5000 Hz`, rozdzielczość `8-bit` (`MIN_PWM = 120` — minimalne wypełnienie potrzebne do ruszenia silników TT)
+* **Częstotliwość PWM silników:** `1000 Hz`, rozdzielczość `8-bit` (`MIN_PWM = 160`, `MAX_PWM = 200`)
 * **Czułość skrętu:** `STEERING_SENSITIVITY = 0.8`
 * **Interwał pętli sterowania:** `20 ms` (50 Hz)
 * **Timeout Failsafe:** `500 ms` (brak pakietu zatrzymuje napęd)
-* **Czas otwarcia serwa:** `5000 ms` (kąt zamknięcia `0°`, kąt otwarcia `90°`)
+* **Czas otwarcia serwa:** `5000 ms` (kąt zamknięcia `90°`, kąt otwarcia `0°`)
 * **Głośność audio:** `AUDIO_GAIN = 0.5`
 
 ---
@@ -142,7 +140,7 @@ Projekt kompilowany jest w środowisku **PlatformIO** (framework Arduino dla pla
 
 ```mermaid
 flowchart TD
-    Start([Start odbiornika]) --> Setup["setup()<br/>- Serial (115200)<br/>- robot.begin() [PWM silników]<br/>- radio.begin() [WiFi STA + ESP-NOW]<br/>- audio.begin() [SD SPI + I2S + MP3]<br/>- mechanism.begin() [Serwo na 0°]"]
+    Start([Start odbiornika]) --> Setup["setup()<br/>- Serial (115200)<br/>- mechanism.begin() [Serwo na 90°]<br/>- robot.begin() [PWM silników]<br/>- audio.begin() [SD SPI + I2S + MP3]<br/>- radio.begin() [WiFi STA + ESP-NOW]"]
     Setup --> LoopStart
 
     subgraph Pętla główna [loop]
@@ -156,11 +154,11 @@ flowchart TD
         CheckConn -- Tak --> GetData["data = radio.getData()"]
         
         GetData --> CheckBtn{"data.button == 1<br/>AND !lastButtonState<br/>AND !mechanism.isActive()?"}
-        CheckBtn -- Tak --> TriggerMech["robot.stop()<br/>mechanism.trigger() [Serwo 90°, start 5s]<br/>audio.play('/song.mp3')"] --> SaveBtn
+        CheckBtn -- Tak --> TriggerMech["robot.stop()<br/>mechanism.trigger() [Serwo 0°, start 5s]<br/>audio.play('/song.mp3')"] --> SaveBtn
         CheckBtn -- Nie --> SaveBtn["lastButtonState = data.button"]
         
         SaveBtn --> UpdateMech{"mechanism.update()?<br/>(minęło 5000 ms?)"}
-        UpdateMech -- Tak --> StopAudio["Serwo -> 0°, _isActive = false<br/>audio.stop()"] --> CheckActive
+        UpdateMech -- Tak --> StopAudio["Serwo -> 90°, _isActive = false<br/>audio.stop()"] --> CheckActive
         UpdateMech -- Nie --> CheckActive{"mechanism.isActive()?"}
         
         CheckActive -- Tak --> LockDrive["robot.stop()<br/>(jazda zablokowana)"] --> PrintLog
@@ -198,12 +196,13 @@ flowchart TD
     subgraph Motor [Motor::setSpeed dla każdego koła]
         MotorStart["Ogranicz speedPct do [-100, 100]"] --> IsZero{"setPct == 0?"}
         IsZero -- Tak --> MStop["IN1=LOW, IN2=LOW, PWM=0"]
-        IsZero -- Nie --> MapPWM["pwmVal = map(|setPct|, 1..100 -> 120..255)"]
+        IsZero -- Nie --> MapPWM["pwmVal = map(|setPct|, 1..100 -> 160..200)"]
         MapPWM --> MDir{"setPct > 0?"}
         MDir -- Tak --> MFwd["IN1=HIGH, IN2=LOW<br/>writePWM(pwmVal)"]
         MDir -- Nie --> MBwd["IN1=LOW, IN2=HIGH<br/>writePWM(pwmVal)"]
     end
 ```
+
 
 ## Struktura kodu (`src/` i `include/`)
 

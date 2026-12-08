@@ -1,4 +1,4 @@
-site_name: ESP Robot
+site_name: A.R.N.I - Dokumentajca
 site_description: Dokumentacja projektu robota opartego o ESP 32
 
 theme:
@@ -57,7 +57,9 @@ nav:
   - Lista części (BOM): bom.md
   - Robot (Odbiornik): robot.md
   - Kontroler (Nadajnik): controller.md
-  - Skorupa (CAD / STL): shell.md
+  - Skorupa (STL): shell.md
+  - Galeria: gallery.md
+  - Autorzy: authors.md
 
 copyright: Koło Naukowe Informatyki Współczesnej 
 

@@ -1,6 +1,6 @@
 # Kontroler (Nadajnik)
 
-Bezprzewodowy nadajnik oparty na płytce **ESP32-C3 Super Mini**, wyposażony w dwuosiowy joystick analogowy z przyciskiem. Odpowiada za odczyt wychyleń drążka (12-bit ADC), odfiltrowanie strefy martwej, asymetryczne skalowanie do wartości procentowych oraz cykliczne przesyłanie pakietów sterujących do robota przez **ESP-NOW** z częstotliwością **50 Hz**.
+Bezprzewodowy nadajnik do robota **A.R.N.I** oparty na płytce **ESP32-C3 Super Mini**, wyposażony w dwuosiowy joystick analogowy z przyciskiem. Odpowiada za odczyt wychyleń drążka (12-bit ADC), odfiltrowanie strefy martwej, asymetryczne skalowanie do wartości procentowych oraz cykliczne przesyłanie pakietów sterujących do robota przez **ESP-NOW** z częstotliwością **50 Hz**.
 
 ---
 
@@ -83,8 +83,6 @@ Potencjometry w tanich modułach analogowych rzadko wracają idealnie do połowy
 2. Pozostaw joystick w pozycji spoczynkowej i odczytaj surowe wartości `analogRead(PIN_VRX)` oraz `analogRead(PIN_VRY)`.
 3. Wpisz zmierzone wartości do stałych `Config::CENTER_X` oraz `Config::CENTER_Y` w `config.h` (aktualnie `2138` i `2195`).
 4. Jeśli w spoczynku wartości nadal lekko „pływają” mimo kalibracji środka, zwiększ nieznacznie `Config::DEADZONE`.
-
-*(Uwaga: stałe `SERVO_MIN` i `SERVO_MAX` w `config.h` kontrolera są pozostałością po wcześniejszej wersji projektu — logiką kątów serwa zarządza obecnie w całości kod odbiornika w robocie).*
 
 ---
 
